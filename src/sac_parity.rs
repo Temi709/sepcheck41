@@ -37,6 +37,16 @@ impl ParityExecutionOutcome {
     pub fn is_rejected(&self) -> bool {
         matches!(self, Self::Rejected(_))
     }
+
+    /// Returns true when the execution outcome is missing.
+    pub fn is_missing(&self) -> bool {
+        matches!(self, Self::Missing)
+    }
+
+    /// Returns true when the execution encountered an error.
+    pub fn is_execution_error(&self) -> bool {
+        matches!(self, Self::ExecutionError(_))
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
