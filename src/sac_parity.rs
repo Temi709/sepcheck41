@@ -204,6 +204,22 @@ impl SacParityMatrix {
         self.entries.iter().filter(|e| e.diverged).count()
     }
 
+
+    /// Returns the first parity entry matching the given scenario name.
+    pub fn scenario(&self, name: &str) -> Option<&SacParityEntry> {
+        self.entries
+            .iter()
+            .find(|entry| entry.scenario == name)
+    }
+
+    /// Returns the number of unexpected parity failures.
+    ///
+    /// Includes unexpected divergences, incomplete results,
+    /// and execution errors.
+    pub fn unexpected_failure_count(&self) -> usize {
+        self.unexpected_failures().len()
+    }
+    
     pub fn unexpected_failures(&self) -> Vec<&SacParityEntry> {
         self.entries
             .iter()
